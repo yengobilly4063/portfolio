@@ -6,23 +6,27 @@ import { navigationItems } from "@/data";
 export const Navigation: React.FC = () => {
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-    const [theme, setTheme] = useState<"dark" | "light">("dark");
+    const [theme, setTheme] = useState<"dark" | "light">(() => {
+        // Initialize from localStorage on mount
+        if (typeof window !== "undefined") {
+            const savedTheme = localStorage.getItem("theme") as "dark" | "light" | null;
+            return savedTheme || "dark";
+        }
+        return "dark";
+    });
 
     useEffect(() => {
         const handleScroll = () => {
             setScrolled(window.scrollY > 50);
         };
         window.addEventListener("scroll", handleScroll);
-
-        // Load theme from localStorage
-        const savedTheme = localStorage.getItem("theme") as "dark" | "light" | null;
-        if (savedTheme) {
-            setTheme(savedTheme);
-            document.documentElement.setAttribute("data-theme", savedTheme);
-        }
-
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
+
+    // Sync theme to DOM whenever it changes
+    useEffect(() => {
+        document.documentElement.setAttribute("data-theme", theme);
+    }, [theme]);
 
     const toggleTheme = () => {
         const newTheme = theme === "dark" ? "light" : "dark";
@@ -41,19 +45,19 @@ export const Navigation: React.FC = () => {
 
     return (
         <nav
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+            className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 border-b border-[var(--border-color)]/80 flex justify-center relative ${
                 scrolled ? "backdrop-blur-md bg-[var(--background)]/80 shadow-lg" : ""
             }`}
         >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-7xl w-full px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-16">
                     {/* Logo */}
                     <a href="#" className="text-2xl font-bold text-[var(--accent-prim)]">
-                        BA.
+                        YBA.
                     </a>
 
                     {/* Desktop Navigation */}
-                    <div className="hidden md:flex items-center space-x-8">
+                    <div className="hidden md:flex gap-2 items-center space-x-8">
                         {navigationItems.map((item) => (
                             <button
                                 key={item.href}
@@ -75,7 +79,7 @@ export const Navigation: React.FC = () => {
                     </div>
 
                     {/* Mobile Menu Button */}
-                    <div className="md:hidden flex items-center space-x-4">
+                    <div className="md:hidden flex items-center space-x-4 gap-1">
                         <button
                             onClick={toggleTheme}
                             className="p-2 rounded-lg bg-[var(--card-bg)] border border-[var(--border-color)]"
@@ -116,13 +120,13 @@ export const Navigation: React.FC = () => {
 
             {/* Mobile Menu */}
             {mobileMenuOpen && (
-                <div className="md:hidden backdrop-blur-md bg-[var(--background)]/95 border-t border-[var(--border-color)]">
-                    <div className="px-4 py-4 space-y-4">
+                <div className="absolute top-full left-0 right-0 w-full md:hidden backdrop-blur-md bg-[var(--background)]/95 border-t border-[var(--border-color)]">
+                    <div className="flex flex-col items-center">
                         {navigationItems.map((item) => (
                             <button
                                 key={item.href}
                                 onClick={() => handleNavClick(item.href)}
-                                className="block w-full text-left text-[var(--text-sec)] hover:text-[var(--accent-prim)] transition-colors duration-300"
+                                className="block w-full text-center py-2 text-[var(--text-sec)] hover:text-[var(--accent-prim)] transition-colors duration-300 hover:bg-[var(--accent-prim)]/10 hover:text-[var(--accent-prim)]"
                             >
                                 {item.label}
                             </button>

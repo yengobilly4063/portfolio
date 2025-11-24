@@ -37,7 +37,7 @@ export const Button: React.FC<ButtonProps> = ({
 
     if (href) {
         return (
-            <a href={href} className={classes}>
+            <a href={href} className={classes} {...props}>
                 {children}
             </a>
         );
