@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { navigationItems } from "@/data";
+import { navigationItems, personalInfo } from "@/data";
 
 export const Navigation: React.FC = () => {
     const [scrolled, setScrolled] = useState(false);
@@ -45,7 +45,7 @@ export const Navigation: React.FC = () => {
 
     return (
         <nav
-            className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 border-b border-[var(--border-color)]/80 flex justify-center relative ${
+            className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 border-b border-[var(--border-color)]/80 flex justify-center ${
                 scrolled ? "backdrop-blur-md bg-[var(--background)]/80 shadow-lg" : ""
             }`}
         >
@@ -53,7 +53,7 @@ export const Navigation: React.FC = () => {
                 <div className="flex items-center justify-between h-16">
                     {/* Logo */}
                     <a href="#" className="text-2xl font-bold text-[var(--accent-prim)]">
-                        YBA.
+                        {personalInfo.initials}
                     </a>
 
                     {/* Desktop Navigation */}

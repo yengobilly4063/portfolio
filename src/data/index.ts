@@ -22,6 +22,7 @@ export interface PersonalInfo {
     location: string;
     availability: string;
     yearsOfExperience: number;
+    initials: string;
 }
 
 export const personalInfo: PersonalInfo = {
@@ -32,6 +33,7 @@ export const personalInfo: PersonalInfo = {
     location: "Douala, Littoral, Cameroon",
     availability: "Open to opportunities",
     yearsOfExperience: 7,
+    initials: "YBA.",
 };
 
 // Core Competencies
