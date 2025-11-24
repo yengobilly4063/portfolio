@@ -1,26 +1,130 @@
 @import "tailwindcss";
 
+/* Dark theme (default) */
 :root {
+  --foreground: #ffffff;
+  --background: #0a0a0a;
+  --background-secondary: #171717;
+  --accent-prim: #00d4ff;
+  --accent-sec: #0ea5e9;
+  --text-prim: #f8fafc;
+  --text-sec: #94a3b8;
+  --border-color: rgba(0, 212, 255, 0.2);
+  --card-bg: rgba(23, 23, 23, 0.4);
+  --card-border: rgba(0, 212, 255, 0.3);
+}
+
+/* Light theme */
+[data-theme="light"] {
+  --foreground: #0a0a0a;
   --background: #ffffff;
-  --foreground: #171717;
+  --background-secondary: #f8fafc;
+  --accent-prim: #0ea5e9;
+  --accent-sec: #00d4ff;
+  --text-prim: #1e293b;
+  --text-sec: #64748b;
+  --border-color: rgba(14, 165, 233, 0.3);
+  --card-bg: rgba(248, 250, 252, 0.8);
+  --card-border: rgba(14, 165, 233, 0.2);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-geist-sans: "Geist";
+  --font-geist-mono: "Geist Mono";
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* --background: #0a0a0a; */
-    /* --foreground: #ededed; */
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  background-color: var(--background);
+  color: var(--text-prim);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-prim);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-sec);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--accent-prim);
+  color: var(--background);
+}
+
+/* Gradient background effect */
+.gradient-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.3;
+}
+
+.gradient-bg::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, var(--accent-prim) 0%, transparent 70%);
+  animation: float 20s ease-in-out infinite;
+}
+
+.gradient-bg::after {
+  content: '';
+  position: absolute;
+  bottom: -50%;
+  left: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, var(--accent-sec) 0%, transparent 70%);
+  animation: float 25s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(50px, 50px); }
+}
+
+/* Fade in animation */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out;
 }
